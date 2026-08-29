@@ -56,6 +56,14 @@ test/            Node test suite for the core
 
 Sauna Effect is a reflective and creative practice. It does not provide medical, psychological, legal, or financial advice. The Sauna Method uses heat as a conceptual metaphor; it is not a protocol for physical sauna use.
 
+## Author
+
+![Pierre-Henry Soria in a timber sauna, with sauna stones, ladle, and warm sunlight](assets/author-sauna-triptych.webp)
+
+Made with ❤️ by **[Pierre-Henry Soria](https://pierrehenry.be)**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
+
+---
+
 ## License
 
 [MIT](LICENSE)
