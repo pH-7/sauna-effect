@@ -1,4 +1,4 @@
-# Sauna Effect
+# Sauna Effect™
 
 **A method for making methods.**
 
@@ -58,7 +58,7 @@ Sauna Effect is a reflective and creative practice. It does not provide medical,
 
 ## Author
 
-![Pierre-Henry Soria in a timber sauna, with sauna stones, ladle, and warm sunlight](assets/author-sauna-triptych.webp)
+![Pierre-Henry Soria practising the Sauna Effect in a warm timber sauna](assets/sauna-effect-origin.webp)
 
 Made with ❤️ by **[Pierre-Henry Soria](https://pierrehenry.be)**. A super passionate & enthusiastic problem-solver engineer. Also a true cheese 🧀, ristretto ☕️, and dark chocolate lover! 😋
 
