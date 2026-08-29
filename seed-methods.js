@@ -1,0 +1,92 @@
+export const SEED_METHODS = [
+  {
+    id: "sauna-method",
+    name: "The Sauna Method",
+    promise: "Use deliberate intensity and recovery to loosen what has become rigid.",
+    context: "a transition, creative block, difficult decision, or season of accumulated noise",
+    friction: "staying inside familiar thoughts because they feel safer than change",
+    constraints: "Intensity must be chosen, time-boxed, and followed by recovery. This is a metaphor and reflective practice, not medical advice.",
+    cadence: "one contained session",
+    signal: "A previously fixed thought becomes a question, a choice, or a small next action.",
+    createdAt: "2026-08-29T00:00:00.000Z",
+    updatedAt: "2026-08-29T00:00:00.000Z",
+    status: "seed",
+    steps: [
+      {
+        name: "Enter the heat",
+        instruction: "Choose one honest question. Remove ordinary distractions and stay with the productive discomfort for a fixed period.",
+        question: "What am I avoiding because my current shape is comfortable?",
+      },
+      {
+        name: "Let the form soften",
+        instruction: "Write without defending the current answer. Separate facts, habits, fears, and inherited assumptions.",
+        question: "Which part of this is real, and which part is merely familiar?",
+      },
+      {
+        name: "Cool into a new shape",
+        instruction: "Leave the intensity. Rest, then choose one reversible change that tomorrow can test.",
+        question: "What small action would make the new shape tangible?",
+      },
+    ],
+  },
+  {
+    id: "book-method",
+    name: "The Book Method",
+    promise: "Turn lived experience into a method that another person, or your future self, can test.",
+    context: "a lesson keeps recurring but remains difficult to explain or repeat",
+    friction: "mistaking a memorable story or personal preference for a transferable principle",
+    constraints: "Keep claims proportional to evidence. Preserve uncertainty, exceptions, and the conditions under which the method fails.",
+    cadence: "one chapter per tested idea",
+    signal: "A reader can understand when to use the method, carry out its steps, and decide whether it helped.",
+    createdAt: "2026-08-29T00:00:00.000Z",
+    updatedAt: "2026-08-29T00:00:00.000Z",
+    status: "seed",
+    steps: [
+      {
+        name: "Collect",
+        instruction: "Capture the situation, the attempted responses, what changed, and what did not. Keep the awkward details.",
+        question: "What happened before I turned it into a lesson?",
+      },
+      {
+        name: "Distil",
+        instruction: "Name the smallest principle that explains the useful part. State its context and boundary.",
+        question: "What can travel beyond my story without pretending to be universal?",
+      },
+      {
+        name: "Compile",
+        instruction: "Arrange the principle as a promise, conditions, steps, evidence, and revision note. Test it with a real reader.",
+        question: "Can someone use this without needing to become me?",
+      },
+    ],
+  },
+  {
+    id: "creative-method",
+    name: "The Creative Method",
+    promise: "Create variation before judgment, then let contact with reality shape the work.",
+    context: "the desire to make something has become tangled with perfection, identity, or imagined reception",
+    friction: "asking the first idea to be original, correct, finished, and safe at the same time",
+    constraints: "Separate generation from selection. Give every experiment a stopping point and protect recovery from becoming avoidance.",
+    cadence: "three short passes",
+    signal: "There is a concrete artefact, a specific learning, and a clearer next experiment.",
+    createdAt: "2026-08-29T00:00:00.000Z",
+    updatedAt: "2026-08-29T00:00:00.000Z",
+    status: "seed",
+    steps: [
+      {
+        name: "Open",
+        instruction: "Generate several deliberately different possibilities. Make one of them too simple and one too strange.",
+        question: "What appears when being right is temporarily irrelevant?",
+      },
+      {
+        name: "Meet the material",
+        instruction: "Make the roughest useful version. Notice what the material, audience, or medium refuses and invites.",
+        question: "What does the work know now that the idea did not?",
+      },
+      {
+        name: "Choose and release",
+        instruction: "Select using the purpose, finish to the promised level, and put the work where reality can answer it.",
+        question: "What is worth continuing, and what have I learned enough to stop?",
+      },
+    ],
+  },
+];

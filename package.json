@@ -1,0 +1,16 @@
+{
+  "name": "sauna-effect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local-first method generator for designing, testing, and compiling ways to live.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "test": "node --test",
+    "check": "node --check app.js && node --check core.js && node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
