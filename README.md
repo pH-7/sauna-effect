@@ -2,6 +2,8 @@
 
 **A method for making methods.**
 
+[![CI](https://github.com/pH-7/sauna-effect/actions/workflows/ci.yml/badge.svg)](https://github.com/pH-7/sauna-effect/actions/workflows/ci.yml)
+
 Sauna Effect is a local-first creative tool for turning lived friction into small, testable methodologies. It helps you describe a change, structure an experiment, keep a private library, and compile selected methods into a portable Markdown book.
 
 The premise is simple: we are not fixed, so our methods should not be fixed either.
