@@ -24,6 +24,22 @@ These are starting forms rather than universal prescriptions. Each method states
 4. Imports and exports the library as JSON.
 5. Compiles selected methods into an editable Markdown book.
 
+## Unexpected Connections
+
+**Borrow a mechanism from the world. Test it in your life.**
+
+Choose **Unexpected connections** in the generator. Start with ice maker ↔ cash
+machine, book ↔ compost bin, or routine ↔ thermostat—or write your own pair.
+Each connection names a shared mechanism, where it breaks, a reversible action,
+an observable signal, and a stop condition. These are editable, authored prompts,
+not AI-generated discoveries, measured correlations, or proven advice.
+
+“Fill empty fields with this example” leaves your existing inputs untouched.
+Save the resulting Notice → Try → Adapt experiment in the same library; its
+connection and limitations travel with JSON exports and Markdown books. Existing
+v1 methods remain compatible. Form drafts last only while the page stays open;
+save methods to keep them, and export a backup before clearing browser data.
+
 ## Run locally
 
 Requirements: Node.js 20+ for tests and Python 3 (or any static file server) for the site.
@@ -50,9 +66,12 @@ index.html       Page structure and accessible interface
 styles.css       Responsive visual system
 app.js           Browser state and interactions
 core.js          Pure generator and compiler functions
+connections.js   Authored analogy lenses and editable examples
 seed-methods.js  The three canonical starting methods
 test/            Node test suite for the core
 ```
+
+The [implementation plan](docs/unexpected-connections.md) records scope and acceptance criteria.
 
 ## Scope and care
 
