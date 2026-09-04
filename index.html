@@ -75,12 +75,44 @@
           <p class="section-number">03 / Generator</p>
           <div>
             <h2 id="generator-title">Start with lived tension.</h2>
-            <p>Describe the change in ordinary language. The generator will give it a structure you can test.</p>
+            <p>Describe the change in ordinary language, or borrow a mechanism from the world. Give it a structure you can test.</p>
           </div>
         </div>
 
         <div class="workbench">
           <form id="method-form" class="method-form">
+            <fieldset class="starting-point">
+              <legend>Choose a starting point</legend>
+              <label><input type="radio" name="startingPoint" value="friction" checked /><span>Lived friction</span></label>
+              <label><input type="radio" name="startingPoint" value="connection" /><span>Unexpected connections</span></label>
+            </fieldset>
+            <fieldset id="connection-fields" class="connection-fields" hidden disabled>
+              <legend>Borrow a mechanism. Keep its limits.</legend>
+              <p class="form-note">Editable, authored lenses—not AI-generated discoveries or measured correlations. Adapt the action to your situation below.</p>
+              <label>
+                <span>Choose a connection</span>
+                <select id="connection-select" aria-describedby="connection-switch-note"></select>
+              </label>
+              <p class="form-note" id="connection-switch-note">Each lens keeps its edits while this page stays open. Your situation below stays unchanged.</p>
+              <div class="connection-summary">
+                <p id="connection-pair" class="connection-pair"></p>
+                <p id="connection-mechanism"></p>
+                <p><strong>Where it breaks</strong> <span id="connection-limit"></span></p>
+              </div>
+              <details id="connection-editor">
+                <summary>Inspect or edit the analogy</summary>
+                <div class="field-pair">
+                  <label><span>One thing</span><input name="source" required maxlength="100" placeholder="Ice maker" /></label>
+                  <label><span>Is like</span><input name="target" required maxlength="100" placeholder="Cash machine" /></label>
+                </div>
+                <label><span>What mechanism do they share?</span><textarea name="mechanism" required rows="3" maxlength="1500" placeholder="Explain how they work, not just how they look."></textarea></label>
+                <label><span>Where does the analogy break?</span><textarea name="limit" required rows="3" maxlength="1500" placeholder="Name a difference that could make the comparison misleading."></textarea></label>
+              </details>
+              <label><span>What reversible action will you test?</span><textarea name="action" required rows="4" maxlength="2000" placeholder="Borrow the mechanism for one small action in your own situation."></textarea></label>
+              <label><span>When should you stop or revise?</span><textarea name="stopRule" required rows="2" maxlength="1000" placeholder="Name a cost, mismatch, or warning sign that means this is not helping."></textarea></label>
+              <button class="example-button" id="connection-example" type="button">Fill empty fields with this example <span aria-hidden="true">↓</span></button>
+              <p class="form-note">This only fills blank fields below. Review the fit before generating your method.</p>
+            </fieldset>
             <label>
               <span>What keeps happening?</span>
               <textarea name="friction" required rows="3" placeholder="I keep filling quiet time with inputs and lose contact with my own ideas."></textarea>
@@ -194,7 +226,7 @@
       <p>Built to change by <a href="https://pierrehenry.be" rel="author">Pierre-Henry Soria</a>.</p>
     </footer>
 
-    <dialog id="method-dialog">
+    <dialog id="method-dialog" aria-labelledby="dialog-method-title">
       <button class="dialog-close" type="button" aria-label="Close method">×</button>
       <article id="dialog-content"></article>
     </dialog>
