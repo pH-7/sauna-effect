@@ -82,6 +82,44 @@ export function makeMethod(input, now = new Date()) {
   };
 }
 
+const CONNECTION_FIELDS = ["source", "target", "mechanism", "limit", "action", "stopRule"];
+const hasText = (value) => typeof value === "string" && value.trim().length > 0;
+
+export function validateConnection(connection) {
+  return Boolean(connection && !Array.isArray(connection)
+    && CONNECTION_FIELDS.every((field) => hasText(connection[field])));
+}
+
+export function makeConnectionMethod(input, now = new Date()) {
+  if (!validateConnection(input.connection)
+    || !["friction", "shift", "context", "signal"].every((field) => hasText(input[field]))) {
+    throw new TypeError("A connection needs a mechanism, a limit, an action, a stop condition, and evidence to observe.");
+  }
+  const connection = Object.fromEntries(CONNECTION_FIELDS.map((field) => [field, input.connection[field].trim()]));
+  const method = makeMethod({ ...input, name: input.name?.trim() || `The ${titleCase(connection.source)} Method` }, now);
+  return {
+    ...method,
+    connection,
+    steps: [
+      {
+        name: "Notice",
+        instruction: `Before changing anything, record one ordinary attempt when “${withoutTerminalPunctuation(method.friction)}” appears. Use this setting: ${method.context}. Record the same signal you will use during the experiment: ${method.signal}`,
+        question: "What is my starting point, and what important differences could make the comparison unfair?",
+      },
+      {
+        name: "Try",
+        instruction: `For ${method.cadence}, try this action: ${connection.action} Use this setting: ${method.context}. Respect this boundary: ${method.constraints}`,
+        question: `Does this action actually borrow the mechanism? ${connection.mechanism}`,
+      },
+      {
+        name: "Adapt",
+        instruction: `Compare what happened with the ordinary attempt. Look for: ${method.signal} Stop or revise when: ${connection.stopRule} Keep, change, or retire the method; a personal observation is not proof of causation.`,
+        question: `Where might this analogy mislead me? ${connection.limit}`,
+      },
+    ],
+  };
+}
+
 export function methodToMarkdown(method, index) {
   const number = index ? `${index}. ` : "";
   const steps = method.steps
@@ -107,6 +145,22 @@ export function methodToMarkdown(method, index) {
     "",
     `**Rhythm:** ${method.cadence}`,
     "",
+    ...(method.connection ? [
+      "### Unexpected connection",
+      "",
+      `**Analogy:** ${method.connection.source} ↔ ${method.connection.target}`,
+      "",
+      `**Shared mechanism:** ${method.connection.mechanism}`,
+      "",
+      `**Where it breaks:** ${method.connection.limit}`,
+      "",
+      `**Action to test:** ${method.connection.action}`,
+      "",
+      `**Stop or revise when:** ${method.connection.stopRule}`,
+      "",
+      "*An analogy is a prompt to test, not evidence of a correlation or a proven method.*",
+      "",
+    ] : []),
     steps,
     "",
     `**Evidence to look for:** ${method.signal}`,
@@ -147,11 +201,21 @@ export function compileBook({ title, subtitle, methods, generatedAt = new Date()
 
 export function validateMethod(method) {
   return Boolean(
-    method &&
-    typeof method.id === "string" &&
-    typeof method.name === "string" &&
-    method.name.trim() &&
+    method && !Array.isArray(method) &&
+    ["id", "name", "promise", "context", "friction", "constraints", "cadence", "signal", "status"]
+      .every((field) => hasText(method[field])) &&
     Array.isArray(method.steps) &&
-    method.steps.length >= 1
+    method.steps.length >= 1 &&
+    method.steps.every((step) => step && ["name", "instruction", "question"].every((field) => hasText(step[field]))) &&
+    (method.connection === undefined || validateConnection(method.connection))
   );
+}
+
+export function parseLibrary(data) {
+  const entries = Array.isArray(data) ? data : data?.methods;
+  if ((!Array.isArray(data) && data?.version !== undefined && data.version !== 1)
+    || !Array.isArray(entries) || !entries.every(validateMethod)) {
+    throw new TypeError("Use a v1 library with complete methods; nothing was imported.");
+  }
+  return entries;
 }
