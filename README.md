@@ -3,6 +3,7 @@
 **A method for making methods.**
 
 [![CI](https://github.com/pH-7/sauna-effect/actions/workflows/ci.yml/badge.svg)](https://github.com/pH-7/sauna-effect/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/pH-7/sauna-effect)](https://github.com/pH-7/sauna-effect/releases/latest)
 
 Sauna Effect is a local-first creative tool for turning lived friction into small, testable methodologies. It helps you describe a change, structure an experiment, keep a private library, and compile selected methods into a portable Markdown book.
 
@@ -72,6 +73,12 @@ test/            Node test suite for the core
 ```
 
 The [implementation plan](docs/unexpected-connections.md) records scope and acceptance criteria.
+
+## Releases
+
+The package version, latest [changelog](CHANGELOG.md) entry, and Git tag must
+agree. `npm run release:check` verifies that contract locally and in CI. Every
+push to `main` and every `v*` tag runs the test matrix on Node.js 20 and 22.
 
 ## Scope and care
 
